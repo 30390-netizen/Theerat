@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ติดต่อ | ธีรัตม์ จันทร์เชิดวณิช</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600&family=Noto+Serif+Thai:wght@500;700&display=swap" rel="stylesheet">
+<script>
+/* ตั้งค่า Tailwind: โทนน้ำเงินเทา กรมท่า (หนังสยองขวัญ) */
+tailwind.config = { theme: { extend: {
+  colors: { ink:'#0a111d', navy:'#111c30', deep:'#18263f', slate2:'#3a4b66', fog:'#9fb0c8', bone:'#e4eaf2', glow:'#7fa8d1' },
+  fontFamily: { serif:['"Noto Serif Thai"','serif'], sans:['"Noto Sans Thai"','sans-serif'] }
+}}};
+
+const NAV = [['index.html','หน้าแรก','home'],['about.html','ประวัติ','about'],['projects.html','ผลงาน','projects'],['activities.html','กิจกรรมและเกียรติบัตร','activities'],['contact.html','ติดต่อ','contact']];
+
+document.addEventListener('DOMContentLoaded', () => {
+  const active = document.body.dataset.page;
+  const links = (cls) => NAV.map(([h,t,k]) =>
+    `<a href="${h}" class="${cls} ${k===active?'text-bone border-b-2 border-glow':'text-fog hover:text-bone border-b-2 border-transparent'}" ${k===active?'aria-current="page"':''}>${t}</a>`).join('');
+  document.getElementById('navbar').innerHTML = `
+  <header class="sticky top-0 z-40 bg-ink/90 backdrop-blur border-b border-slate2/50">
+    <nav class="max-w-6xl mx-auto px-5 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <a href="index.html" class="font-serif text-lg text-bone">ธีรัตม์ จันทร์เชิดวณิช</a>
+      <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm sm:justify-end">${links('py-1')}</div>
+    </nav>
+  </header>`;
+
+  document.getElementById('footer').innerHTML = `
+  <footer class="mt-24 border-t border-slate2/50 bg-ink">
+    <div class="max-w-6xl mx-auto px-5 py-10 flex flex-col md:flex-row gap-6 justify-between text-sm text-fog">
+      <div><p class="font-serif text-bone text-lg">ธีรัตม์ จันทร์เชิดวณิช</p><p>โรงเรียนเตรียมอุดมศึกษาพัฒนาการ รัชดา</p><p>Portfolio สำหรับยื่นสมัคร TCAS</p></div>
+      <div class="flex flex-wrap gap-x-6 gap-y-2 items-start">${NAV.map(([h,t])=>`<a href="${h}" class="hover:text-bone">${t}</a>`).join('')}</div>
+    </div>
+    <p class="text-center text-xs text-slate2 pb-6">© 2026 ธีรัตม์ จันทร์เชิดวณิช</p>
+  </footer>`;
+
+  /* รูปแตก: แสดงพื้นหลังสีเข้มแทน */
+  document.querySelectorAll('img').forEach(i => i.addEventListener('error', () => { i.style.visibility='hidden'; i.parentElement.classList.add('bg-deep'); }));
+
+  /* Lightbox: ใส่ data-lightbox ที่ <img> ใดก็ได้ */
+  const lb = document.createElement('div');
+  lb.className = 'fixed inset-0 z-50 hidden items-center justify-center bg-ink/95 p-4';
+  lb.innerHTML = `<button class="absolute top-4 right-5 text-bone text-4xl" aria-label="ปิด">×</button><figure class="max-w-5xl w-full"><img class="max-h-[80vh] w-full object-contain" alt=""><figcaption class="text-center text-fog mt-3 text-sm"></figcaption></figure>`;
+  document.body.appendChild(lb);
+  const closeLb = () => { lb.classList.add('hidden'); lb.classList.remove('flex'); };
+  lb.onclick = closeLb;
+  document.addEventListener('keydown', e => e.key==='Escape' && closeLb());
+  document.addEventListener('click', e => {
+    const t = e.target.closest('img[data-lightbox]'); if (!t) return;
+    lb.querySelector('img').src = t.src.replace(/w=\d+/, 'w=1600'); lb.querySelector('img').alt = t.alt;
+    lb.querySelector('figcaption').textContent = t.alt;
+    lb.classList.remove('hidden'); lb.classList.add('flex');
+  });
+});
+
+</script>
+</head>
+<body data-page="contact" class="bg-navy text-bone font-sans antialiased">
+<div id="navbar"></div>
+<main class="max-w-6xl mx-auto px-5 py-14">
+  <h1 class="font-serif text-4xl mb-10">ติดต่อ</h1>
+  <div class="grid md:grid-cols-2 gap-12">
+    <section>
+      <ul class="space-y-4 text-fog">
+        <li><span class="text-bone font-semibold">อีเมล</span><br>theerat.example@email.com</li>
+        <li><span class="text-bone font-semibold">โทรศัพท์</span><br>08x-xxx-xxxx</li>
+        <li><span class="text-bone font-semibold">Line</span><br>@theerat.example</li>
+        <li><span class="text-bone font-semibold">Instagram</span><br>@theerat.example</li>
+      </ul>
+      <!-- เปลี่ยนเป็นรูป QR Code Line ของคุณ: images/qrcode.png -->
+      <img data-lightbox src="https://images.unsplash.com/photo-1622675363311-3e1904dc1885?auto=format&fit=crop&w=800&q=80" alt="QR Code ตัวอย่าง" class="aspect-square object-cover w-48 mt-8 rounded-lg border border-slate2 cursor-zoom-in">
+    </section>
+    <section>
+      <form id="cf" class="space-y-4">
+        <div><label for="n" class="block mb-1">ชื่อ</label><input id="n" required class="w-full bg-deep border border-slate2 rounded px-3 py-2 focus:outline-none focus:border-glow"></div>
+        <div><label for="e" class="block mb-1">อีเมล</label><input id="e" type="email" required class="w-full bg-deep border border-slate2 rounded px-3 py-2 focus:outline-none focus:border-glow"></div>
+        <div><label for="m" class="block mb-1">ข้อความ</label><textarea id="m" rows="5" required class="w-full bg-deep border border-slate2 rounded px-3 py-2 focus:outline-none focus:border-glow"></textarea></div>
+        <button class="bg-glow text-ink font-semibold px-6 py-3 rounded hover:bg-bone">ส่งข้อความ</button>
+        <p id="ok" class="hidden text-glow">ส่งข้อความแล้ว (ตัวอย่าง: ต้องเชื่อมบริการส่งฟอร์ม เช่น Formspree เพื่อใช้งานจริง)</p>
+      </form>
+    </section>
+  </div>
+</main>
+<div id="footer"></div>
+<script>
+document.getElementById('cf').addEventListener('submit', e => { e.preventDefault(); ok.classList.remove('hidden'); e.target.reset(); });
+</script>
+</body></html>

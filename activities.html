@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>กิจกรรมและเกียรติบัตร | ธีรัตม์ จันทร์เชิดวณิช</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600&family=Noto+Serif+Thai:wght@500;700&display=swap" rel="stylesheet">
+<script>
+/* ตั้งค่า Tailwind: โทนน้ำเงินเทา กรมท่า (หนังสยองขวัญ) */
+tailwind.config = { theme: { extend: {
+  colors: { ink:'#0a111d', navy:'#111c30', deep:'#18263f', slate2:'#3a4b66', fog:'#9fb0c8', bone:'#e4eaf2', glow:'#7fa8d1' },
+  fontFamily: { serif:['"Noto Serif Thai"','serif'], sans:['"Noto Sans Thai"','sans-serif'] }
+}}};
+
+const NAV = [['index.html','หน้าแรก','home'],['about.html','ประวัติ','about'],['projects.html','ผลงาน','projects'],['activities.html','กิจกรรมและเกียรติบัตร','activities'],['contact.html','ติดต่อ','contact']];
+
+document.addEventListener('DOMContentLoaded', () => {
+  const active = document.body.dataset.page;
+  const links = (cls) => NAV.map(([h,t,k]) =>
+    `<a href="${h}" class="${cls} ${k===active?'text-bone border-b-2 border-glow':'text-fog hover:text-bone border-b-2 border-transparent'}" ${k===active?'aria-current="page"':''}>${t}</a>`).join('');
+  document.getElementById('navbar').innerHTML = `
+  <header class="sticky top-0 z-40 bg-ink/90 backdrop-blur border-b border-slate2/50">
+    <nav class="max-w-6xl mx-auto px-5 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <a href="index.html" class="font-serif text-lg text-bone">ธีรัตม์ จันทร์เชิดวณิช</a>
+      <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm sm:justify-end">${links('py-1')}</div>
+    </nav>
+  </header>`;
+
+  document.getElementById('footer').innerHTML = `
+  <footer class="mt-24 border-t border-slate2/50 bg-ink">
+    <div class="max-w-6xl mx-auto px-5 py-10 flex flex-col md:flex-row gap-6 justify-between text-sm text-fog">
+      <div><p class="font-serif text-bone text-lg">ธีรัตม์ จันทร์เชิดวณิช</p><p>โรงเรียนเตรียมอุดมศึกษาพัฒนาการ รัชดา</p><p>Portfolio สำหรับยื่นสมัคร TCAS</p></div>
+      <div class="flex flex-wrap gap-x-6 gap-y-2 items-start">${NAV.map(([h,t])=>`<a href="${h}" class="hover:text-bone">${t}</a>`).join('')}</div>
+    </div>
+    <p class="text-center text-xs text-slate2 pb-6">© 2026 ธีรัตม์ จันทร์เชิดวณิช</p>
+  </footer>`;
+
+  /* รูปแตก: แสดงพื้นหลังสีเข้มแทน */
+  document.querySelectorAll('img').forEach(i => i.addEventListener('error', () => { i.style.visibility='hidden'; i.parentElement.classList.add('bg-deep'); }));
+
+  /* Lightbox: ใส่ data-lightbox ที่ <img> ใดก็ได้ */
+  const lb = document.createElement('div');
+  lb.className = 'fixed inset-0 z-50 hidden items-center justify-center bg-ink/95 p-4';
+  lb.innerHTML = `<button class="absolute top-4 right-5 text-bone text-4xl" aria-label="ปิด">×</button><figure class="max-w-5xl w-full"><img class="max-h-[80vh] w-full object-contain" alt=""><figcaption class="text-center text-fog mt-3 text-sm"></figcaption></figure>`;
+  document.body.appendChild(lb);
+  const closeLb = () => { lb.classList.add('hidden'); lb.classList.remove('flex'); };
+  lb.onclick = closeLb;
+  document.addEventListener('keydown', e => e.key==='Escape' && closeLb());
+  document.addEventListener('click', e => {
+    const t = e.target.closest('img[data-lightbox]'); if (!t) return;
+    lb.querySelector('img').src = t.src.replace(/w=\d+/, 'w=1600'); lb.querySelector('img').alt = t.alt;
+    lb.querySelector('figcaption').textContent = t.alt;
+    lb.classList.remove('hidden'); lb.classList.add('flex');
+  });
+});
+
+</script>
+</head>
+<body data-page="activities" class="bg-navy text-bone font-sans antialiased">
+<div id="navbar"></div>
+<main class="max-w-6xl mx-auto px-5 py-14">
+  <h1 class="font-serif text-4xl mb-3">กิจกรรมและเกียรติบัตร</h1>
+  <p class="text-fog mb-10">คลิกที่รูปเพื่อขยายดู</p>
+  <h2 class="font-serif text-2xl mb-5">แกลเลอรีกิจกรรม</h2>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <!-- เปลี่ยนเป็นรูปกิจกรรมที่ 1: images/activity1.jpg -->
+    <img data-lightbox src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80" alt="ค่ายวิชาการคอมพิวเตอร์" class="aspect-video object-cover w-full rounded-lg cursor-zoom-in border border-slate2/60">
+    <!-- เปลี่ยนเป็นรูปกิจกรรมที่ 2: images/activity2.jpg -->
+    <img data-lightbox src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80" alt="ทำงานกลุ่มในค่าย" class="aspect-video object-cover w-full rounded-lg cursor-zoom-in border border-slate2/60">
+    <!-- เปลี่ยนเป็นรูปกิจกรรมที่ 3: images/activity3.jpg -->
+    <img data-lightbox src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" alt="กิจกรรมทีมสร้างสรรค์" class="aspect-video object-cover w-full rounded-lg cursor-zoom-in border border-slate2/60">
+    <!-- เปลี่ยนเป็นรูปกิจกรรมที่ 4: images/activity4.jpg -->
+    <img data-lightbox src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80" alt="อบรมในห้องเรียน" class="aspect-video object-cover w-full rounded-lg cursor-zoom-in border border-slate2/60">
+    <!-- เปลี่ยนเป็นรูปกิจกรรมที่ 5: images/activity5.jpg -->
+    <img data-lightbox src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=80" alt="กิจกรรมจิตอาสา" class="aspect-video object-cover w-full rounded-lg cursor-zoom-in border border-slate2/60">
+    <!-- เปลี่ยนเป็นรูปกิจกรรมที่ 6: images/activity6.jpg -->
+    <img data-lightbox src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" alt="นำเสนอผลงานหน้าชั้น" class="aspect-video object-cover w-full rounded-lg cursor-zoom-in border border-slate2/60">
+  </div>
+  <h2 class="font-serif text-2xl mt-16 mb-5">เกียรติบัตร</h2>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+    <!-- เปลี่ยนเป็นรูปเกียรติบัตรที่ 1: images/cert1.jpg -->
+    <img data-lightbox src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80" alt="เกียรติบัตรโครงงานวิทยาศาสตร์" class="aspect-square object-cover w-full rounded-lg cursor-zoom-in border border-slate2/60">
+    <!-- เปลี่ยนเป็นรูปเกียรติบัตรที่ 2: images/cert2.jpg -->
+    <img data-lightbox src="https://images.unsplash.com/photo-1606761568499-6d2451b23c66?auto=format&fit=crop&w=800&q=80" alt="เกียรติบัตรการแข่งขันโปรแกรมมิ่ง" class="aspect-square object-cover w-full rounded-lg cursor-zoom-in border border-slate2/60">
+    <!-- เปลี่ยนเป็นรูปเกียรติบัตรที่ 3: images/cert3.jpg -->
+    <img data-lightbox src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=800&q=80" alt="เกียรติบัตรค่ายวิชาการ" class="aspect-square object-cover w-full rounded-lg cursor-zoom-in border border-slate2/60">
+    <!-- เปลี่ยนเป็นรูปเกียรติบัตรที่ 4: images/cert4.jpg -->
+    <img data-lightbox src="https://images.unsplash.com/photo-1568667256549-094345857637?auto=format&fit=crop&w=800&q=80" alt="เกียรติบัตรจิตอาสา" class="aspect-square object-cover w-full rounded-lg cursor-zoom-in border border-slate2/60">
+  </div>
+</main>
+<div id="footer"></div>
+</body></html>

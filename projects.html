@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ผลงาน | ธีรัตม์ จันทร์เชิดวณิช</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;600&family=Noto+Serif+Thai:wght@500;700&display=swap" rel="stylesheet">
+<script>
+/* ตั้งค่า Tailwind: โทนน้ำเงินเทา กรมท่า (หนังสยองขวัญ) */
+tailwind.config = { theme: { extend: {
+  colors: { ink:'#0a111d', navy:'#111c30', deep:'#18263f', slate2:'#3a4b66', fog:'#9fb0c8', bone:'#e4eaf2', glow:'#7fa8d1' },
+  fontFamily: { serif:['"Noto Serif Thai"','serif'], sans:['"Noto Sans Thai"','sans-serif'] }
+}}};
+
+const NAV = [['index.html','หน้าแรก','home'],['about.html','ประวัติ','about'],['projects.html','ผลงาน','projects'],['activities.html','กิจกรรมและเกียรติบัตร','activities'],['contact.html','ติดต่อ','contact']];
+
+document.addEventListener('DOMContentLoaded', () => {
+  const active = document.body.dataset.page;
+  const links = (cls) => NAV.map(([h,t,k]) =>
+    `<a href="${h}" class="${cls} ${k===active?'text-bone border-b-2 border-glow':'text-fog hover:text-bone border-b-2 border-transparent'}" ${k===active?'aria-current="page"':''}>${t}</a>`).join('');
+  document.getElementById('navbar').innerHTML = `
+  <header class="sticky top-0 z-40 bg-ink/90 backdrop-blur border-b border-slate2/50">
+    <nav class="max-w-6xl mx-auto px-5 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <a href="index.html" class="font-serif text-lg text-bone">ธีรัตม์ จันทร์เชิดวณิช</a>
+      <div class="flex flex-wrap gap-x-5 gap-y-1 text-sm sm:justify-end">${links('py-1')}</div>
+    </nav>
+  </header>`;
+
+  document.getElementById('footer').innerHTML = `
+  <footer class="mt-24 border-t border-slate2/50 bg-ink">
+    <div class="max-w-6xl mx-auto px-5 py-10 flex flex-col md:flex-row gap-6 justify-between text-sm text-fog">
+      <div><p class="font-serif text-bone text-lg">ธีรัตม์ จันทร์เชิดวณิช</p><p>โรงเรียนเตรียมอุดมศึกษาพัฒนาการ รัชดา</p><p>Portfolio สำหรับยื่นสมัคร TCAS</p></div>
+      <div class="flex flex-wrap gap-x-6 gap-y-2 items-start">${NAV.map(([h,t])=>`<a href="${h}" class="hover:text-bone">${t}</a>`).join('')}</div>
+    </div>
+    <p class="text-center text-xs text-slate2 pb-6">© 2026 ธีรัตม์ จันทร์เชิดวณิช</p>
+  </footer>`;
+
+  /* รูปแตก: แสดงพื้นหลังสีเข้มแทน */
+  document.querySelectorAll('img').forEach(i => i.addEventListener('error', () => { i.style.visibility='hidden'; i.parentElement.classList.add('bg-deep'); }));
+
+  /* Lightbox: ใส่ data-lightbox ที่ <img> ใดก็ได้ */
+  const lb = document.createElement('div');
+  lb.className = 'fixed inset-0 z-50 hidden items-center justify-center bg-ink/95 p-4';
+  lb.innerHTML = `<button class="absolute top-4 right-5 text-bone text-4xl" aria-label="ปิด">×</button><figure class="max-w-5xl w-full"><img class="max-h-[80vh] w-full object-contain" alt=""><figcaption class="text-center text-fog mt-3 text-sm"></figcaption></figure>`;
+  document.body.appendChild(lb);
+  const closeLb = () => { lb.classList.add('hidden'); lb.classList.remove('flex'); };
+  lb.onclick = closeLb;
+  document.addEventListener('keydown', e => e.key==='Escape' && closeLb());
+  document.addEventListener('click', e => {
+    const t = e.target.closest('img[data-lightbox]'); if (!t) return;
+    lb.querySelector('img').src = t.src.replace(/w=\d+/, 'w=1600'); lb.querySelector('img').alt = t.alt;
+    lb.querySelector('figcaption').textContent = t.alt;
+    lb.classList.remove('hidden'); lb.classList.add('flex');
+  });
+});
+
+</script>
+</head>
+<body data-page="projects" class="bg-navy text-bone font-sans antialiased">
+<div id="navbar"></div>
+<main class="max-w-6xl mx-auto px-5 py-14">
+  <h1 class="font-serif text-4xl mb-8">ผลงานและโครงงาน</h1>
+  <div id="filters" class="flex flex-wrap gap-3 mb-8">
+    <button data-f="all" class="f">ทั้งหมด</button>
+    <button data-f="academic" class="f">วิชาการ</button>
+    <button data-f="creative" class="f">กิจกรรม/สร้างสรรค์</button>
+  </div>
+  <div id="grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+</main>
+
+<div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/90 p-4" role="dialog" aria-modal="true">
+  <div class="bg-navy border border-slate2 rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto relative">
+    <button id="mClose" class="absolute top-3 right-4 text-3xl text-bone z-10" aria-label="ปิด">×</button>
+    <!-- รูปขนาดใหญ่ใน Popup ใช้รูปเดียวกับปกผลงาน (แก้ที่ฟิลด์ img ในอาร์เรย์ projects ด้านล่าง) -->
+    <img id="mImg" src="" alt="" class="aspect-video object-cover w-full">
+    <div class="p-6"><h2 id="mTitle" class="font-serif text-2xl"></h2><p id="mTag" class="text-glow text-sm mt-1"></p><p id="mDesc" class="text-fog mt-4 leading-relaxed"></p></div>
+  </div>
+</div>
+<div id="footer"></div>
+
+<script>
+const U = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=80`;
+const projects = [
+  { cat:'academic', title:'ระบบตรวจวัดคุณภาพน้ำคลอง', tag:'วิชาการ · วิทยาศาสตร์',
+    // เปลี่ยนเป็น images/project1.jpg
+    img:U('1532094349884-543bc11b234d'),
+    desc:'ออกแบบเซนเซอร์วัดค่า pH และความขุ่นราคาต่ำกว่า 500 บาท ทดสอบ 8 จุด ส่งผลผ่านเว็บให้ชุมชนดูได้ ได้รับรางวัลชนะเลิศระดับโรงเรียน' },
+  { cat:'academic', title:'แอปจัดตารางอ่านหนังสือ', tag:'วิชาการ · คอมพิวเตอร์',
+    // เปลี่ยนเป็น images/project2.jpg
+    img:U('1498050108023-c5249f4df085'),
+    desc:'เว็บแอปคำนวณเวลาอ่านจากตารางสอบและความยากของวิชา ใช้งานจริงกับเพื่อน 40 คน ความพึงพอใจเฉลี่ย 4.6 จาก 5' },
+  { cat:'academic', title:'วิเคราะห์ข้อมูล PM2.5 กรุงเทพฯ', tag:'วิชาการ · ข้อมูล',
+    // เปลี่ยนเป็น images/project3.jpg
+    img:U('1461749280684-dccba630e2f6'),
+    desc:'ใช้ Python วิเคราะห์ข้อมูลย้อนหลัง 3 ปี หาความสัมพันธ์กับสภาพอากาศ และนำเสนอในงานวิชาการระดับเขตพื้นที่' },
+  { cat:'academic', title:'รายงานวรรณกรรมกับสังคมดิจิทัล', tag:'วิชาการ · ภาษาไทย',
+    // เปลี่ยนเป็น images/project4.jpg
+    img:U('1456513080510-7bf3a84b82f8'),
+    desc:'ศึกษาการเปลี่ยนแปลงของการอ่านในยุคออนไลน์ สัมภาษณ์นักเรียน 60 คน และสรุปเป็นรายงานฉบับเต็ม 30 หน้า' },
+  { cat:'creative', title:'ค่ายสอนคอมพิวเตอร์น้อง', tag:'กิจกรรม · จิตอาสา',
+    // เปลี่ยนเป็น images/project5.jpg
+    img:U('1559027615-cd4628902d4a'),
+    desc:'วางแผนและสอนพื้นฐานคอมพิวเตอร์ให้นักเรียน ป.4–ป.6 จำนวน 35 คน เป็นเวลา 3 วัน' },
+  { cat:'creative', title:'สารคดีสั้น "เสียงของเมือง"', tag:'สร้างสรรค์ · วิดีโอ',
+    // เปลี่ยนเป็น images/project6.jpg
+    img:U('1517048676732-d65bc937f952'),
+    desc:'ถ่ายทำและตัดต่อสารคดีความยาว 8 นาที เกี่ยวกับชีวิตคนทำงานกลางคืนในกรุงเทพฯ ฉายในงานโรงเรียน' }
+];
+const grid = document.getElementById('grid'), modal = document.getElementById('modal');
+function render(f) {
+  grid.innerHTML = '';
+  projects.forEach((p,i) => { if (f!=='all' && p.cat!==f) return;
+    const c = document.createElement('article');
+    c.className = 'bg-deep border border-slate2/60 rounded-lg overflow-hidden flex flex-col';
+    c.innerHTML = `<img src="${p.img}" alt="${p.title}" class="aspect-video object-cover w-full"><div class="p-5 flex flex-col flex-1"><p class="text-glow text-xs">${p.tag}</p><h3 class="font-serif text-lg mt-1">${p.title}</h3><button data-i="${i}" class="open mt-auto pt-4 text-left text-bone underline underline-offset-4">ดูรายละเอียด</button></div>`;
+    grid.appendChild(c); });
+  document.querySelectorAll('.f').forEach(b => { b.className = 'f px-4 py-2 rounded border ' + (b.dataset.f===f ? 'bg-glow text-ink border-glow' : 'border-slate2 text-fog hover:text-bone'); });
+}
+document.getElementById('filters').addEventListener('click', e => { const b = e.target.closest('.f'); if (b) render(b.dataset.f); });
+grid.addEventListener('click', e => { const b = e.target.closest('.open'); if (!b) return; const p = projects[b.dataset.i];
+  mImg.src = p.img.replace('w=800','w=1400'); mImg.alt = p.title; mTitle.textContent = p.title; mTag.textContent = p.tag; mDesc.textContent = p.desc;
+  modal.classList.remove('hidden'); modal.classList.add('flex'); });
+const closeM = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+mClose.onclick = closeM; modal.addEventListener('click', e => e.target===modal && closeM());
+document.addEventListener('keydown', e => e.key==='Escape' && closeM());
+render('all');
+</script>
+</body></html>
